@@ -60,7 +60,7 @@ const loginUser = async (req, res) => {
         const user = await userModel.findOne({ email });
         // check if user is there with this email
         if (!user) {
-            res.status(404).json({
+            return res.status(404).json({
                 success: false,
                 message: "User not found"
             });
@@ -68,7 +68,7 @@ const loginUser = async (req, res) => {
         // check if password is correct
         const isMach = await bcrypt.compare(password, user.password);
         if (!isMach) {
-            res.status(400).json({
+            return res.status(400).json({
                 success: false,
                 message: "Invalid email or password"
             });

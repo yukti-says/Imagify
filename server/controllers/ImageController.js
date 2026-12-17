@@ -18,7 +18,7 @@ export const generateImage = async (req, res) => {
       }
 
       // check user balance if  there is user and prompt
-      if (user.creditBalance === 0 || userModel.creditBalance < 0) {
+      if (user.creditBalance <= 0) {
         return res.json({
           success: false,
           message: "No credit balance",
