@@ -8,7 +8,7 @@
 
 ## 🌐 Live Demo
 
-- **Frontend**: [https://imagify-m5vmcyea9-yukti-sahus-projects.vercel.app](https://imagify-m5vmcyea9-yukti-sahus-projects.vercel.app)  
+- **Frontend**: [https://imagify-lime-beta.vercel.app](https://imagify-lime-beta.vercel.app)  
 - **Backend API**: [https://imagify-n158.onrender.com](https://imagify-n158.onrender.com)
 
 ---
@@ -41,7 +41,7 @@
 - 🎨 **Animated & Responsive UI**
   - Built with TailwindCSS + Framer Motion
 - 📦 **Modular Code Structure**
-  - Clean folder layout: `pages/`, `components/`, `context/`, `api/`, etc.
+  - Clean folder layout: `pages/`, `components/`, `context/`, `controllers/`, `routes/`, etc.
 
 ---
 
@@ -50,19 +50,22 @@
 ```
 Imagify/
 ├── client/
-│   ├── components/
-│   ├── pages/
-│   ├── context/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── .env
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── .env              # not committed
 ├── server/
+│   ├── config/
 │   ├── controllers/
-│   ├── models/
-│   ├── routes/
 │   ├── middleware/
-│   ├── index.js
-│   └── .env
+│   ├── model/
+│   ├── routes/
+│   ├── server.js
+│   └── .env              # not committed
 ```
 
 ---
@@ -72,8 +75,8 @@ Imagify/
 ### 1. Clone the Repo
 
 ```bash
-git clone https://github.com/yukti/imagify.git
-cd imagify
+git clone https://github.com/yukti-says/Imagify.git
+cd Imagify
 ```
 
 ### 2. Set Up Backend
@@ -86,9 +89,9 @@ npm install
 Create a `.env` file in the `server` folder:
 
 ```env
-PORT=5000
-MONGO_URI=your_mongodb_uri
-CLIPDROP_API_KEY=your_clipdrop_key
+PORT=4000
+MONGODB_URL=your_mongodb_connection_string
+CLIPDROP_API=your_clipdrop_key
 JWT_SECRET=your_jwt_secret
 ```
 
@@ -108,7 +111,7 @@ npm install
 Create a `.env` file in the `client` folder:
 
 ```env
-VITE_BACKEND_URL=http://localhost:3000
+VITE_BACKEND_URL=http://localhost:4000
 ```
 
 Start the frontend:
@@ -125,7 +128,7 @@ Visit: [http://localhost:5173](http://localhost:5173)
 
 | Platform | Use      | URL                                 |
 |----------|----------|-------------------------------------|
-| Vercel   | Frontend | imagify-m5vmcyea9.vercel.app        |
+| Vercel   | Frontend | imagify-lime-beta.vercel.app        |
 | Render   | Backend  | imagify-n158.onrender.com           |
 
 ---
