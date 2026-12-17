@@ -58,7 +58,8 @@ const Login = () => {
 
     }
     catch (error) {
-      toast.error(error.message);
+      // show the server's message (e.g. "User not found") when there is one
+      toast.error(error.response?.data?.message || error.message);
     }
   }
 
